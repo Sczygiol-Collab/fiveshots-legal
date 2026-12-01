@@ -21,7 +21,7 @@
 <body>
 
 <h1>Datenschutzerklärung</h1>
-<p class="update">Stand: November 2026</p>
+<p class="update">Stand: Dezember 2026</p>
 
 <h2>1. Verantwortlicher</h2>
 <p>
@@ -140,9 +140,15 @@
         gespeichert, damit die Regions-Sperre nicht umgangen werden kann. Ein Wechsel ist höchstens
         alle 15 Tage möglich.</li>
     <li><strong>Push-Kennung (FCM-Token)</strong> — nur wenn du Benachrichtigungen erlaubst</li>
-    <li><strong>Firebase Analytics und Crashlytics</strong> — pseudonymisierte Nutzungsstatistiken
-        (z. B. welche Bereiche der App genutzt werden) und Absturzberichte zur Fehlerbehebung. Sie sind
-        mit einer zufälligen Konto-Kennung verknüpft, nicht mit deinem Namen oder deiner E-Mail-Adresse.</li>
+    <li><strong>Nutzungsstatistik und Absturzberichte (Firebase Analytics und Crashlytics) — nur mit
+        deiner Einwilligung.</strong> Beide sind ab Werk ausgeschaltet. Nach dem ersten Start fragt die
+        App, ob wir erfassen dürfen, welche Bereiche der App genutzt werden und was bei einem Absturz
+        passiert ist. Stimmst du zu, werden diese Daten mit einer zufälligen Geräte-Kennung
+        gespeichert — nicht mit deinem Namen, deiner E-Mail-Adresse oder deinen Fotos. Die Werbe-ID liest
+        die Statistik nicht aus. Du kannst die Einwilligung jederzeit unter
+        <strong>Profil → Einstellungen → „Statistik &amp; Absturzberichte"</strong> widerrufen; dann wird
+        die Erfassung sofort beendet und die Kennung auf deinem Gerät zurückgesetzt. Statistikdaten auf
+        Ebene einzelner Geräte bewahrt Google höchstens 14 Monate auf.</li>
     <li><strong>Werbe-ID</strong> — für Werbeanzeigen, siehe Abschnitt 5.3</li>
 </ul>
 
@@ -153,6 +159,15 @@
     Die App fügt der Nachricht die App-Version und deine Konto-Kennung bei, damit wir Fehler deinem
     Konto zuordnen können; beides kannst du vor dem Absenden löschen. Nachrichten löschen wir, sobald
     sie erledigt sind, spätestens nach 12 Monaten.
+</p>
+<p id="kontaktformular">
+    <strong>Kontaktformular:</strong> Über unser
+    <a href="kontakt.html">Kontaktformular</a> verarbeiten wir das gewählte Thema, deinen Namen
+    (freiwillig), deine E-Mail-Adresse und deine Nachricht — ausschließlich, um dir zu antworten
+    (Art. 6 Abs. 1 lit. b und f DSGVO). Die Nachricht wird in Google Firebase gespeichert (siehe 5.1)
+    und spätestens nach 12 Monaten gelöscht. Zum Schutz vor massenhaft automatisch versendeten
+    Nachrichten verarbeiten wir kurzzeitig deine IP-Adresse: Wir speichern sie nicht selbst, sondern
+    nur einen daraus berechneten, nicht umkehrbaren Prüfwert, der nach einem Tag gelöscht wird.
 </p>
 
 <h3>3.9 Beispielfotos</h3>
@@ -167,19 +182,19 @@
 <ul>
     <li><strong>Vertragserfüllung (Art. 6 Abs. 1 lit. b DSGVO)</strong> — Registrierung, Kontoverwaltung,
         Bewertungsfunktion, Käufe</li>
-    <li><strong>Einwilligung (Art. 6 Abs. 1 lit. a DSGVO)</strong> — freiwillige Profilangaben,
-        Push-Benachrichtigungen, personalisierte Werbung</li>
+    <li><strong>Einwilligung (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG)</strong> — freiwillige
+        Profilangaben, Push-Benachrichtigungen, personalisierte Werbung, Nutzungsstatistik und
+        Absturzberichte</li>
     <li><strong>Ausdrückliche Einwilligung (Art. 9 Abs. 2 lit. a DSGVO)</strong> — sexuelle Orientierung</li>
     <li><strong>Berechtigtes Interesse (Art. 6 Abs. 1 lit. f DSGVO)</strong> — Missbrauchs- und
-        Betrugsprävention, Sicherheit der App, Moderation von Inhalten, Fehlerbehebung und
-        Verbesserung der App (Analytics, Absturzberichte), Beantwortung von Anfragen</li>
+        Betrugsprävention, Sicherheit der App, Moderation von Inhalten, Beantwortung von Anfragen</li>
 </ul>
 
 <h2>5. Drittanbieter</h2>
 
 <h3>5.1 Firebase und Google Cloud (Google Ireland Limited / Google LLC)</h3>
 <p>Wir nutzen Firebase für Anmeldung, Datenbank, Dateispeicher, Serverfunktionen, Benachrichtigungen,
-   Analytics und Absturzberichte sowie Google Cloud Vision für die automatische Inhaltsprüfung
+   Statistik und Absturzberichte (nur mit Einwilligung, siehe 3.7) sowie Google Cloud Vision für die automatische Inhaltsprüfung
    hochgeladener Fotos. Unsere Serverfunktionen laufen in einem Rechenzentrum in den
    <strong>Vereinigten Staaten</strong>; eine Verarbeitung dort findet also regelmäßig statt. Es gelten
    die EU-Standardvertragsklauseln; Google ist zudem nach dem EU-US Data Privacy Framework
@@ -208,6 +223,8 @@
     <tr><td>Verdiente Credits</td><td>Verfall nach 45 Tagen (gekaufte Credits verfallen nicht)</td></tr>
     <tr><td>Bewertungsverlauf</td><td>30 Tage</td></tr>
     <tr><td>Vorherige Region</td><td>60 Tage</td></tr>
+    <tr><td>Nachrichten (E-Mail, Kontaktformular)</td><td>bis zur Erledigung, spätestens 12 Monate</td></tr>
+    <tr><td>Spam-Schutz des Kontaktformulars (Prüfwert der IP-Adresse)</td><td>1 Tag</td></tr>
     <tr><td>Konto- und Profildaten</td><td>bis zur Löschung deines Kontos</td></tr>
     <tr><td>Kaufbelege</td><td>nach gesetzlichen Aufbewahrungsfristen</td></tr>
 </table>
@@ -248,10 +265,12 @@
 
 <h2>11. Kontakt</h2>
 <p>Bei Fragen zum Datenschutz:<br>
-   E-Mail: <a href="mailto:paul.sczygiol@googlemail.com">paul.sczygiol@googlemail.com</a></p>
+   E-Mail: <a href="mailto:paul.sczygiol@googlemail.com">paul.sczygiol@googlemail.com</a><br>
+   Kontaktformular: <a href="kontakt.html">Kontakt</a> (Thema „Datenschutz")</p>
 
 <p style="font-size:0.9em;margin-top:40px;color:#666;">
     <a href="index.html">Startseite</a> ·
+    <a href="kontakt.html">Kontakt</a> ·
     <a href="impressum.html">Impressum</a> ·
     <a href="nutzungsbedingungen.html">Nutzungsbedingungen</a> ·
     <a href="konto-loeschen.html">Konto löschen</a>

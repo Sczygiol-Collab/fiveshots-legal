@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kontakt — FiveShots</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; line-height: 1.6; color: #333; background: #fafafa; }
+        h1 { color: #1a1a1a; border-bottom: 2px solid #BE185D; padding-bottom: 10px; }
+        a { color: #BE185D; }
+        label { display: block; font-weight: 600; margin-top: 16px; margin-bottom: 4px; }
+        .hint { font-weight: normal; color: #777; font-size: 0.9em; }
+        input[type=text], input[type=email], select, textarea {
+            width: 100%; box-sizing: border-box; padding: 10px; font-size: 1em;
+            border: 1px solid #ccc; border-radius: 6px; background: #fff; font-family: inherit;
+        }
+        textarea { min-height: 160px; resize: vertical; }
+        .check { display: flex; gap: 8px; align-items: flex-start; margin-top: 16px; font-weight: normal; }
+        .check input { margin-top: 5px; }
+        /* Bot-Falle: für Menschen unsichtbar, Bots füllen es aus */
+        .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+        button {
+            margin-top: 20px; background: #BE185D; color: #fff; border: 0; border-radius: 6px;
+            padding: 12px 24px; font-size: 1em; font-weight: 600; cursor: pointer;
+        }
+        button:disabled { opacity: 0.6; cursor: default; }
+        #status { margin-top: 16px; padding: 12px; border-radius: 6px; display: none; }
+        #status.ok { display: block; background: #e7f6ec; color: #1e6b3a; }
+        #status.err { display: block; background: #fdecec; color: #9b1c1c; }
+        .nav { font-size: 0.9em; margin-top: 40px; color: #666; }
+        .counter { text-align: right; font-size: 0.85em; color: #888; }
+    </style>
+</head>
+<body>
+
+<h1>Kontakt</h1>
+<p>Fragen, Feedback, ein Hinweis auf einen Inhalt oder ein Anliegen zu deinen Daten?
+   Schreib uns hier — wir antworten per E-Mail, in der Regel innerhalb von zwei Werktagen.</p>
+<p>Lieber per E-Mail? <a href="mailto:paul.sczygiol@googlemail.com">paul.sczygiol@googlemail.com</a></p>
+
+<form id="contact" novalidate>
+    <label for="topic">Thema</label>
+    <select id="topic" name="topic">
+        <option value="allgemein">Allgemeine Frage</option>
+        <option value="feedback">Feedback zur App</option>
+        <option value="datenschutz">Datenschutz</option>
+        <option value="inhalt">Inhalt melden</option>
+        <option value="konto">Konto &amp; Daten</option>
+    </select>
+
+    <label for="name">Name <span class="hint">(freiwillig)</span></label>
+    <input type="text" id="name" name="name" maxlength="100" autocomplete="name">
+
+    <label for="email">E-Mail-Adresse <span class="hint">(damit wir antworten können)</span></label>
+    <input type="email" id="email" name="email" maxlength="200" autocomplete="email" required>
+
+    <label for="message">Nachricht</label>
+    <textarea id="message" name="message" maxlength="3000" required></textarea>
+    <div class="counter"><span id="count">0</span> / 3000</div>
+
+    <div class="hp" aria-hidden="true">
+        <label for="website">Website</label>
+        <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+    </div>
+
+    <label class="check">
+        <input type="checkbox" id="privacy">
+        <span>Ich habe den <a href="datenschutz.html#kontaktformular" target="_blank">Datenschutzhinweis
+        zum Kontaktformular</a> gelesen. Meine Angaben werden nur zur Beantwortung meiner Nachricht
+        verwendet.</span>
+    </label>
+
+    <button type="submit" id="send">Nachricht senden</button>
+    <div id="status" role="status" aria-live="polite"></div>
+</form>
+
+<p class="nav">
+    <a href="index.html">Startseite</a> ·
+    <a href="impressum.html">Impressum</a> ·
+    <a href="datenschutz.html">Datenschutzerklärung</a> ·
+    <a href="nutzungsbedingungen.html">Nutzungsbedingungen</a> ·
+    <a href="konto-loeschen.html">Konto löschen</a>
+</p>
+
+<script>
+(function () {
+    var ENDPOINT = 'https://us-central1-fiveshots.cloudfunctions.net/contactForm';
+    var form = document.getElementById('contact');
+    var btn = document.getElementById('send');
+    var statusBox = document.getElementById('status');
+    var msg = document.getElementById('message');
+    var count = document.getElementById('count');
+
+    msg.addEventListener('input', function () { count.textContent = msg.value.length; });
+
+    function show(text, ok) {
+        statusBox.textContent = text;
+        statusBox.className = ok ? 'ok' : 'err';
+    }
+
+    form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var email = document.getElementById('email').value.trim();
+        var text = msg.value.trim();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            show('Bitte gib eine gültige E-Mail-Adresse an.', false); return;
+        }
+        if (text.length < 10) {
+            show('Deine Nachricht ist zu kurz (mindestens 10 Zeichen).', false); return;
+        }
+        if (!document.getElementById('privacy').checked) {
+            show('Bitte bestätige, dass du den Datenschutzhinweis gelesen hast.', false); return;
+        }
+        btn.disabled = true;
+        btn.textContent = 'Wird gesendet …';
+        fetch(ENDPOINT, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                topic: document.getElementById('topic').value,
+                name: document.getElementById('name').value.trim(),
+                email: email,
+                message: text,
+                website: document.getElementById('website').value,
+                privacyAccepted: true
+            })
+        }).then(function (r) {
+            return r.json().catch(function () { return { ok: false }; });
+        }).then(function (data) {
+            if (data && data.ok) {
+                form.reset();
+                count.textContent = '0';
+                show('Danke! Deine Nachricht ist angekommen. Wir melden uns per E-Mail.', true);
+            } else {
+                show((data && data.error) || 'Senden fehlgeschlagen. Bitte versuche es später erneut oder schreib uns eine E-Mail.', false);
+            }
+        }).catch(function () {
+            show('Keine Verbindung. Bitte versuche es später erneut oder schreib uns eine E-Mail.', false);
+        }).then(function () {
+            btn.disabled = false;
+            btn.textContent = 'Nachricht senden';
+        });
+    });
+})();
+</script>
+
+</body>
+</html>
